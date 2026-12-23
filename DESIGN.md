@@ -1,4 +1,4 @@
-# Vértice Habitat 4.0
+# Vértice Arquitectura 4.0
 
 El paisaje abre la página. La fotografía, el boceto del mismo lugar y la ficha de cada obra permiten recorrerla como un proyecto arquitectónico. La navegación se recoge al bajar. El cobre identifica acciones y números de sección.
 

@@ -241,7 +241,7 @@ export default function Contact({
                 pathLength="1"
               />
             </svg>
-            <small>Vértice Habitat</small>
+            <small>Vértice Arquitectura</small>
             <h2 id="receipt-title">
               ¡Mensaje recibido <em>con éxito!</em>
             </h2>

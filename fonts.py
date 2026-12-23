@@ -20,8 +20,8 @@ for family,weight,style,package,name in faces:
     font=TTFont(root/'files'/(name+'.woff2'))
     tool=subset.Subsetter()
     chars = {
-      "Instrument Serif": "Vértice HabitatCasa AcantiladoBrumaLagoPatio Orientedel",
-      "IBM Plex Mono": " ARQUITECTURA EN CHILEMATANZASVPUROGÑÓÍ0123456789/²·",
+      "Instrument Serif": "Vértice ArquitecturaCasa AcantiladoBrumaLagoPatio Orientedel",
+      "IBM Plex Mono": " ARQUITECTURA EN CHILEARQUITECTURAMATANZASVPUROGÑÓÍ0123456789/²·",
       "Manrope Variable": "0Diseñamos viviendas y espacios comerciales que reflejan tu visión y se integran al paisaje.Hablemos de tu proyectoExplorar proyectosArquitectura e interiorismo para viviendas y espacios comerciales en Chile.Explorar obrasEl estudioConversemosServiciosProyectosProceso↓↑",
     }[family]
     if style=="italic": chars="Habitar el paisaje."

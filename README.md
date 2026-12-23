@@ -1,4 +1,4 @@
-# Vértice Habitat
+# Vértice Arquitectura
 Demo de arquitectura para el portafolio. Next.js, Tailwind CSS, Motion y Three.js.
 
 Con Node 22, ejecutar `npm ci` y `npm run dev`. Para probar la versión optimizada, ejecutar `npm run build` y luego `npm start -- -p 3201 -H 127.0.0.1`. Con el servidor en marcha y Chrome instalado, ejecutar `npm test`.

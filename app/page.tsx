@@ -103,12 +103,20 @@ function ProjectPhoto({ src, title }: { src: string; title: string }) {
 }
 function Brand() {
   return (
-    <a href="#inicio" className="brand flex items-center gap-3">
+    <a
+      href="#inicio"
+      className="brand flex items-center"
+      aria-label="Vértice Arquitectura, inicio"
+    >
       <img
-        src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHBhdGggZmlsbD0iI2JhNjQzNSIgZD0iTTEgM0wyNCAyNlY0N0wxIDE0WiIvPjxwYXRoIGZpbGw9IiM3MDQxMmMiIGQ9Ik0xIDNMMjQgMjZIMTVaIi8+PHBhdGggZmlsbD0iI2Y2ZTVjYSIgZD0iTTI0IDI2TDQ2IDJWMjRMMjQgNDdaIi8+PHBhdGggZmlsbD0iI2I3OTg3YyIgZD0iTTI0IDI2TDM0IDE1TDQ2IDI0TDI0IDQ3WiIvPjwvc3ZnPgo="
+        src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiAgPHBhdGggZmlsbD0iI0E4NTEyMiIgZD0iTTMgNmgxNC4yTDMwIDQ0aC04WiIvPgogIDxwYXRoIGZpbGw9IiMzMDJEMjkiIGQ9Im0yNy40IDE4IDE3LjctMTQtMTQuMyAzNi4yLTMuNC0xMC40WiIvPgo8L3N2Zz4K"
         alt=""
+        width={48}
+        height={48}
       />
-      Vértice Habitat
+      <span className="brand-type">
+        Vértice<span>Arquitectura</span>
+      </span>
     </a>
   );
 }
@@ -180,10 +188,16 @@ function Accordion({
   ));
 }
 export default function Home() {
-  preload("/costa-sm.avif", {
+  preload("/acantilado-grafito-movil.avif", {
     as: "image",
     type: "image/avif",
     media: "(max-width:767px)",
+    fetchPriority: "high",
+  });
+  preload("/acantilado-grafito.avif", {
+    as: "image",
+    type: "image/avif",
+    media: "(min-width:768px)",
     fetchPriority: "high",
   });
   const [slide, S] = useState(0),
@@ -449,6 +463,7 @@ export default function Home() {
               }
             }}
             className="hero relative text-white"
+            data-acantilado={slide === 0 || undefined}
           >
             <div
               id="cover"
@@ -470,11 +485,15 @@ export default function Home() {
             >
               <motion.div
                 className="absolute inset-0"
-                style={{ y: reduced ? 0 : drift }}
+                style={{ y: reduced || slide === 0 ? 0 : drift }}
               >
                 <AnimatePresence initial={false}>
                   <motion.picture
-                    className="absolute inset-0"
+                    className={
+                      slide === 0
+                        ? "absolute acantilado-art"
+                        : "absolute inset-0"
+                    }
                     key={slide}
                     initial={{ opacity: 0, x: "2%" }}
                     animate={{ opacity: 1, x: 0 }}
@@ -484,21 +503,38 @@ export default function Home() {
                       ease: [0.19, 0.83, 0.28, 1],
                     }}
                   >
-                    {slide === 0 && (
+                    {slide === 0 ? (
+                      <>
+                        <source
+                          type="image/avif"
+                          media="(max-width:767px)"
+                          srcSet="/acantilado-grafito-movil.avif"
+                        />
+                        <source
+                          media="(max-width:767px)"
+                          srcSet="/acantilado-grafito-movil.webp"
+                        />
+                        <source
+                          type="image/avif"
+                          srcSet="/acantilado-grafito.avif"
+                        />
+                      </>
+                    ) : (
                       <source
-                        type="image/avif"
                         media="(max-width:767px)"
-                        srcSet="/costa-sm.avif"
+                        srcSet={"/" + p[0] + "-sm.webp"}
                       />
                     )}
-                    <source
-                      media="(max-width:767px)"
-                      srcSet={"/" + p[0] + "-sm.webp"}
-                    />
                     <img
                       className="size-full object-cover"
-                      src={wide(p[0])}
-                      alt={p[1]}
+                      src={
+                        slide === 0 ? "/acantilado-grafito.webp" : wide(p[0])
+                      }
+                      alt={
+                        slide === 0
+                          ? "Casa Acantilado, del dibujo arquitectónico a la obra terminada"
+                          : p[1]
+                      }
                       fetchPriority="high"
                     />
                   </motion.picture>
@@ -657,9 +693,9 @@ export default function Home() {
                 Tu manera de vivir, <em>hecha arquitectura.</em>
               </h2>
               <p>
-                En Vértice Habitat empezamos por escucharte. Desde el primer
-                croquis hasta la entrega, diseñamos contigo los espacios donde
-                vas a vivir, trabajar o recibir a tus clientes.
+                En Vértice Arquitectura empezamos por escucharte. Desde el
+                primer croquis hasta la entrega, diseñamos contigo los espacios
+                donde vas a vivir, trabajar o recibir a tus clientes.
               </p>
               <div ref={serviceArea} id="servicios" data-anchor>
                 <small>Servicios</small>

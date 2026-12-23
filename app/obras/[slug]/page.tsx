@@ -9,7 +9,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   return {
     title:
-      projects[slugs.indexOf((await params).slug)]?.[1] + " · Vértice Habitat",
+      projects[slugs.indexOf((await params).slug)]?.[1] +
+      " · Vértice Arquitectura",
   };
 }
 export default async function Page({ params }: Props) {

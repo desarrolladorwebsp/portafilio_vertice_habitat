@@ -562,3 +562,145 @@ html:has(.hero:not([data-interactive])) {
     font-size: 14px;
   }
 }
+
+.brand {
+  gap: 0.32em;
+}
+.brand img {
+  width: 1.25em;
+  height: auto;
+  flex: none;
+}
+.brand-type {
+  display: grid;
+  gap: 0.1em;
+  line-height: 0.85;
+  letter-spacing: -0.025em;
+}
+.brand-type > span {
+  font:
+    500 0.34em/1.2 "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.29em;
+  text-transform: uppercase;
+  color: #edac80;
+}
+.hero .brand-type > span {
+  font-family: "Portada IBM Plex Mono", "IBM Plex Mono", monospace;
+}
+header .brand {
+  font-size: clamp(28px, 2.65vw, 48px);
+}
+header.floating .brand {
+  font-size: clamp(27px, 2vw, 36px);
+}
+@media (max-width: 767px) {
+  header .brand,
+  header.floating .brand {
+    font-size: 27px;
+  }
+}
+
+/* The ivory field preserves both colors of the mark over photographs. */
+.brand img {
+  background: #f5ede1;
+  border-radius: 0.16em;
+  padding: 0.12em;
+}
+.brand-type > span {
+  color: #f5e6d4;
+  letter-spacing: 0.17em;
+}
+
+/* A separate artwork frame keeps both the heading and the supporting copy clear. */
+.hero[data-acantilado] #cover {
+  background: radial-gradient(ellipse at 72% 25%, #223a59, #111e30 72%);
+}
+.hero[data-acantilado]::before {
+  background: none;
+}
+.hero .acantilado-art {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #eadac2;
+  box-shadow: 0 19px 65px #050a1580;
+}
+.hero .acantilado-art img.object-cover {
+  animation: none;
+  object-position: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (backdrop-filter: grayscale(1)) {
+    .acantilado-art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      backdrop-filter: grayscale(0.92) sepia(0.25);
+      mask-image: linear-gradient(90deg, #000 88%, transparent);
+      animation: acantilado-material 1.5s 0.16s var(--ease) both;
+    }
+    @keyframes acantilado-material {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-101%);
+      }
+    }
+  }
+}
+@media (min-width: 1000px) {
+  .hero[data-acantilado] .intro {
+    margin-top: clamp(48px, 11svh, 110px);
+  }
+  .hero[data-acantilado] .intro h1 {
+    font-size: clamp(74px, min(7.3vw, 11.2vh), 132px);
+  }
+  .hero[data-acantilado] .intro p {
+    max-width: min(33ch, 32vw);
+  }
+  .hero[data-acantilado] .actions {
+    width: 35vw;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+  .hero .acantilado-art {
+    inset: calc(var(--bar) + 25px) max(4%, calc((100% - 1520px) / 2)) 10%
+      max(43%, calc((100% - 1520px) / 2 + 570px));
+  }
+}
+@media (max-width: 999px) {
+  .hero[data-acantilado] {
+    min-height: 750px;
+  }
+  .hero[data-acantilado] .intro {
+    margin-top: clamp(22px, 5svh, 46px);
+  }
+  .hero .acantilado-art {
+    inset: max(424px, 52%) 5% 104px;
+    border-radius: 14px;
+  }
+}
+@media (min-width: 768px) and (max-width: 999px) {
+  .hero[data-acantilado] .intro h1 {
+    font-size: clamp(72px, 10svh, 100px);
+  }
+}
+@media (max-width: 370px) {
+  .hero[data-acantilado] .intro {
+    margin-top: 24px;
+  }
+  .hero .acantilado-art {
+    top: 405px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 999px) {
+  .hero[data-acantilado] {
+    min-height: 850px;
+  }
+  .hero .acantilado-art {
+    top: max(510px, 55%);
+  }
+}

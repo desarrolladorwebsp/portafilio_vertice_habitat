@@ -5,7 +5,7 @@ import "./viewer.css";
 import "./experience.css";
 import "./v4.css";
 export const metadata = {
-  title: "Vértice Habitat — Arquitectura en Chile",
+  title: "Vértice Arquitectura — Estudio de arquitectura en Chile",
   description:
     "Estudio de arquitectura, interiorismo y desarrollo de proyectos en Chile.",
 };
