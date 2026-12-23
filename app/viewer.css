@@ -1,0 +1,100 @@
+.story .zoom {
+  display: block;
+  position: relative;
+  width: 100%;
+  cursor: zoom-in;
+}
+.zoom span,
+.viewer button {
+  display: grid;
+  place-items: center;
+  color: white;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font: 24px Arial;
+  background: #191814ab;
+  border: 1px solid #fff6;
+}
+.zoom span {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+}
+.viewer[open] {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: max(66px, env(safe-area-inset-top)) 3%
+    max(14px, env(safe-area-inset-bottom));
+  background: #171613;
+  color: white;
+  touch-action: pan-y pinch-zoom;
+  overscroll-behavior: contain;
+}
+.viewer .dismiss {
+  position: absolute;
+  right: 4%;
+  top: 12px;
+}
+.viewer img {
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.viewer div,
+.story-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  text-align: center;
+}
+.viewer button {
+  flex: none;
+}
+.viewer button:hover,
+.zoom:hover span {
+  background: var(--rust);
+}
+.viewer span {
+  font-size: 14px;
+}
+.story-actions {
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+.story-actions a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .viewer img {
+    animation: reveal-photo 0.36s ease-out;
+  }
+  @keyframes reveal-photo {
+    from {
+      opacity: 0.35;
+      scale: 0.99;
+    }
+  }
+}
+@media (max-width: 600px) {
+  .story-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .story-actions a {
+    justify-content: center;
+    font-size: 15px;
+  }
+}

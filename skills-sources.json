@@ -1,0 +1,17 @@
+{
+  "impeccable": {
+    "repo": "pbakaus/impeccable",
+    "path": ".agents/skills/impeccable",
+    "commit": "cd6468b3fa292d0c1625ebf275e0221d14858b77"
+  },
+  "typography-system": {
+    "repo": "skillmedev/skills",
+    "path": "skills/typography-system",
+    "commit": "97a13607d669157a4a16d5ba79b77f208319f7b9"
+  },
+  "design-motion-principles": {
+    "repo": "kylezantos/design-motion-principles",
+    "path": "skills/design-motion-principles",
+    "commit": "4a9ca879f24a361f4dca4174fe2da0f67b5ddee3"
+  }
+}
