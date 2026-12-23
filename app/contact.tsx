@@ -64,7 +64,7 @@ export default function Contact({
   const appear = {
     initial: reduced ? (false as const) : { opacity: 0, y: 18 },
     whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "0px 0px 32px 0px" },
+    viewport: { margin: "0px 0px 32px 0px" },
   };
   return (
     <footer
@@ -107,6 +107,7 @@ export default function Contact({
           }}
           onInvalid={(e) => (e.target as HTMLElement).classList.add("touched")}
           onViewportEnter={(entry) => entry?.target.classList.add("arrived")}
+          onViewportLeave={(entry) => entry?.target.classList.remove("arrived")}
           {...appear}
           transition={{ duration: 0.7, ease: [0.2, 0.78, 0.22, 1] }}
           onSubmit={submit}

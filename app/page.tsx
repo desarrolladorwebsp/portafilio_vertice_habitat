@@ -89,11 +89,35 @@ function useNearby<T extends HTMLElement>(margin = 650) {
   }, [margin]);
   return [target, near] as const;
 }
+function useReplayInView<T extends HTMLElement>(
+  target: React.RefObject<T | null>,
+  threshold: number,
+  initiallyVisible = false,
+) {
+  const [visible, setVisible] = useState(initiallyVisible);
+  useEffect(() => {
+    const element = target.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) setVisible(false);
+        else if (entry.intersectionRatio >= threshold) setVisible(true);
+      },
+      { threshold: [0, threshold] },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [target, threshold]);
+  return visible;
+}
+
 function ProjectPhoto({ src, title }: { src: string; title: string }) {
   const [photo, near] = useNearby<HTMLImageElement>();
+  const visible = useReplayInView(photo, 0.2);
   return (
     <img
       ref={photo}
+      data-reveal={(near && visible) || undefined}
       src={near ? src : undefined}
       decoding="async"
       alt={title}
@@ -290,6 +314,7 @@ export default function Home() {
     };
   }, []);
   const hero = useRef<HTMLElement>(null);
+  const replayHero = useReplayInView(hero, 0.45, true);
   const { scrollYProgress } = useScroll({
     target: hero,
     offset: ["start start", "end start"],
@@ -464,6 +489,7 @@ export default function Home() {
             }}
             className="hero relative text-white"
             data-acantilado={slide === 0 || undefined}
+            data-replay={replayHero || undefined}
           >
             <div
               id="cover"
@@ -676,9 +702,9 @@ export default function Home() {
               />
               <motion.img
                 loading="lazy"
-                initial={{ y: 12 }}
+                initial={reduced ? false : { y: 12 }}
                 whileInView={{ y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ amount: "some" }}
                 transition={{ duration: 0.62, ease: [0.2, 0.8, 0.2, 1] }}
                 fetchPriority="low"
                 src={studioReady ? "/roble.webp" : undefined}

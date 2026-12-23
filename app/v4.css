@@ -201,8 +201,8 @@ body:has(.viewer[open]) .reader {
       translate: -12px 0;
     }
   }
-  .actions a:last-child,
-  .intro p {
+  .hero[data-replay] .actions a:last-child,
+  .hero[data-replay] .intro p {
     animation: lift-in 0.55s 0.26s backwards;
   }
   .indices button:after {
@@ -625,20 +625,20 @@ header.floating .brand {
   background: #eadac2;
   box-shadow: 0 19px 65px #050a1580;
 }
-.hero .acantilado-art img.object-cover {
+.hero[data-acantilado] .acantilado-art img.object-cover {
   animation: none;
   object-position: center;
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (backdrop-filter: grayscale(1)) {
-    .acantilado-art::after {
+    .hero[data-replay] .acantilado-art::after {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
       backdrop-filter: grayscale(0.92) sepia(0.25);
       mask-image: linear-gradient(90deg, #000 88%, transparent);
-      animation: acantilado-material 1.5s 0.16s var(--ease) both;
+      animation: acantilado-material 1.8s 0.16s var(--ease) both;
     }
     @keyframes acantilado-material {
       from {
@@ -702,5 +702,11 @@ header.floating .brand {
   }
   .hero .acantilado-art {
     top: max(510px, 55%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gallery .photo img[data-reveal] {
+    animation: uncover 0.7s var(--ease) both;
   }
 }

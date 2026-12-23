@@ -83,7 +83,15 @@ export default function Process() {
     };
   }, [reduce]);
 
+  const hintDismissed = useRef(false);
+  const [hint, showHint] = useState(false);
+  function dismissHint() {
+    hintDismissed.current = true;
+    showHint(false);
+  }
+
   function seek(n: number, drag = false) {
+    dismissHint();
     const el = ref.current!;
     if (getComputedStyle(el).getPropertyValue("--pin").trim() !== "1") {
       set(n);
@@ -113,17 +121,15 @@ export default function Process() {
       behavior: "smooth",
     });
   }
-  const [hint, showHint] = useState(false);
   useEffect(() => {
     if (reduce) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (!entry.isIntersecting) showHint(false);
+        else if (!hintDismissed.current && entry.intersectionRatio >= 0.65)
           showHint(true);
-          observer.disconnect();
-        }
       },
-      { threshold: 0.65 },
+      { threshold: [0, 0.65] },
     );
     observer.observe(ref.current!.querySelector(".board")!);
     return () => observer.disconnect();
@@ -134,7 +140,7 @@ export default function Process() {
       <div className="pin">
         <div className="wrap process" data-stage={active}>
           <figure className="drawing">
-            <div className="board" onPointerDown={() => showHint(false)}>
+            <div className="board" onPointerDown={dismissHint}>
               <img
                 src="/boceto.webp"
                 loading="lazy"

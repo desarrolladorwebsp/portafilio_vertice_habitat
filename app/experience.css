@@ -78,14 +78,14 @@ header.floating {
       translate: 0;
     }
   }
-  .hero h1 i {
+  .hero[data-replay] h1 i {
     animation: line-in 0.88s var(--ease) both;
   }
-  .hero h1 span + span i {
+  .hero[data-replay] h1 span + span i {
     animation-delay: 0.1s;
   }
-  .intro .cta,
-  .plate {
+  .hero[data-replay] .intro .cta,
+  .hero[data-replay] .plate {
     animation: lift-in 0.62s 0.38s var(--ease) backwards;
   }
   .projectName {

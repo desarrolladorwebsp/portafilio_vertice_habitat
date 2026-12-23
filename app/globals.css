@@ -688,7 +688,7 @@ dialog p {
       scale: 1;
     }
   }
-  .hero img.object-cover {
+  .hero[data-replay] img.object-cover {
     animation: scene 7s var(--ease) both;
   }
   @keyframes uncover {
@@ -700,7 +700,6 @@ dialog p {
     }
   }
   @supports (animation-timeline: view()) {
-    .photo,
     .studio img:first-child {
       animation: uncover linear both;
       animation-timeline: view();
