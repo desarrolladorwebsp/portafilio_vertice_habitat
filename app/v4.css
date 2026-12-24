@@ -670,16 +670,67 @@ header.floating .brand {
       max(43%, calc((100% - 1520px) / 2 + 570px));
   }
 }
+/* Let the content determine the height on phones and portrait tablets.
+   This protects the CTA, artwork and controls even when text wraps. */
 @media (max-width: 999px) {
   .hero[data-acantilado] {
-    min-height: 750px;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    background: radial-gradient(ellipse at 72% 25%, #223a59, #111e30 72%);
+    padding-bottom: 0;
   }
   .hero[data-acantilado] .intro {
-    margin-top: clamp(22px, 5svh, 46px);
+    order: 1;
+    margin: clamp(22px, 5svh, 46px) auto 22px;
   }
-  .hero .acantilado-art {
-    inset: max(424px, 52%) 5% 104px;
+  .hero[data-acantilado] #cover {
+    order: 2;
+    position: relative;
+    inset: auto;
+    width: min(90%, 1520px);
+    aspect-ratio: 3 / 2;
+    flex: none;
+    margin: 0 auto;
+    background: #eadac2;
     border-radius: 14px;
+  }
+  .hero[data-acantilado] .acantilado-art {
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: none;
+  }
+  .hero[data-acantilado] .controls {
+    order: 3;
+    position: relative;
+    inset: auto;
+    transform: none;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px auto -18px;
+    min-height: 44px;
+  }
+  .hero[data-acantilado] .plate {
+    position: static;
+    margin-left: auto;
+    max-width: 100%;
+  }
+  .hero[data-acantilado] .actions {
+    flex-wrap: wrap;
+  }
+  header .outlineBtn,
+  .hero .intro .cta,
+  .brand,
+  .closing address a {
+    min-height: 44px;
+  }
+  .closing address a {
+    overflow-wrap: anywhere;
+  }
+  nav.shown {
+    overscroll-behavior: contain;
+    padding-bottom: max(40px, env(safe-area-inset-bottom));
   }
 }
 @media (min-width: 768px) and (max-width: 999px) {
@@ -687,21 +738,69 @@ header.floating .brand {
     font-size: clamp(72px, 10svh, 100px);
   }
 }
-@media (max-width: 370px) {
-  .hero[data-acantilado] .intro {
-    margin-top: 24px;
+@media (max-width: 480px) {
+  .hero[data-acantilado] .plate {
+    flex-basis: min(100%, 248px);
+    margin-top: 2px;
   }
-  .hero .acantilado-art {
-    top: 405px;
+  .closing input,
+  .closing select,
+  .closing textarea {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .closing textarea {
+    min-height: 96px;
+  }
+  .closing .fields {
+    gap: 18px;
+  }
+  .closing form:focus-within {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
-
-@media (min-width: 768px) and (max-width: 999px) {
+@media (min-width: 570px) and (max-width: 999px) and (max-height: 500px) and (orientation: landscape) {
   .hero[data-acantilado] {
-    min-height: 850px;
+    display: grid;
+    grid-template-columns: 44% 56%;
+    gap: 0;
   }
-  .hero .acantilado-art {
-    top: max(510px, 55%);
+  .hero[data-acantilado] .intro {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    width: 88%;
+    margin: 15px auto;
+  }
+  .hero[data-acantilado] .intro h1 {
+    font-size: clamp(44px, 7.3vw, 70px);
+  }
+  .hero[data-acantilado] .intro p {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .hero[data-acantilado] .actions {
+    gap: 8px;
+    font-size: 13px;
+  }
+  .hero[data-acantilado] .actions .cta {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+  .hero[data-acantilado] #cover {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    width: 92%;
+    margin: 15px auto;
+  }
+  .hero[data-acantilado] .controls {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  nav.shown img {
+    display: none;
   }
 }
 

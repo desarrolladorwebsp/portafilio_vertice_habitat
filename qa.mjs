@@ -44,14 +44,22 @@ try {
       assert.equal(await p.evaluate(() => document.body.scrollWidth), width);
       if (mobile) {
         const c = await p.context().newCDPSession(p);
+        const art = p.locator(".acantilado-art");
+        await art.scrollIntoViewIfNeeded();
+        const {
+          x: left,
+          y: top,
+          width: artWidth,
+          height: artHeight,
+        } = await art.boundingBox();
         for (const [type, x] of [
-          ["touchStart", 260],
-          ["touchMove", 150],
+          ["touchStart", Math.round(left + artWidth * 0.75)],
+          ["touchMove", Math.round(left + artWidth * 0.35)],
           ["touchEnd", 0],
         ])
           await c.send("Input.dispatchTouchEvent", {
             type,
-            touchPoints: x ? [{ x, y: 430 }] : [],
+            touchPoints: x ? [{ x, y: Math.round(top + artHeight * 0.5) }] : [],
           });
       } else await p.click("[aria-label=Siguiente]");
       await p.getByText("Casa del Lago", { exact: true }).first().waitFor();

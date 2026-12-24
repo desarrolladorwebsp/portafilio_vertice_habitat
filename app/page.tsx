@@ -127,11 +127,7 @@ function ProjectPhoto({ src, title }: { src: string; title: string }) {
 }
 function Brand() {
   return (
-    <a
-      href="#inicio"
-      className="brand flex items-center"
-      aria-label="Vértice Arquitectura, inicio"
-    >
+    <a href="#inicio" className="brand flex items-center">
       <img
         src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiAgPHBhdGggZmlsbD0iI0E4NTEyMiIgZD0iTTMgNmgxNC4yTDMwIDQ0aC04WiIvPgogIDxwYXRoIGZpbGw9IiMzMDJEMjkiIGQ9Im0yNy40IDE4IDE3LjctMTQtMTQuMyAzNi4yLTMuNC0xMC40WiIvPgo8L3N2Zz4K"
         alt=""
@@ -139,7 +135,7 @@ function Brand() {
         height={48}
       />
       <span className="brand-type">
-        Vértice<span>Arquitectura</span>
+        Vértice <span>Arquitectura</span>
       </span>
     </a>
   );
@@ -462,7 +458,14 @@ export default function Home() {
             onTouchStart={(e) => {
               const t = e.touches[0];
               start.current =
-                e.touches.length === 1 ? [t.clientX, t.clientY] : null;
+                !menu &&
+                e.touches.length === 1 &&
+                (e.target as Element).closest("#cover")
+                  ? [t.clientX, t.clientY]
+                  : null;
+            }}
+            onTouchCancel={() => {
+              start.current = null;
             }}
             onTouchEnd={(e) => {
               if (!start.current || menu) return;
@@ -624,7 +627,8 @@ export default function Home() {
               </a>
               <button
                 className="md:hidden text-2xl"
-                aria-label="Menú"
+                type="button"
+                aria-label={menu ? "Cerrar menú" : "Abrir menú"}
                 aria-controls="navigation"
                 aria-expanded={menu}
                 onClick={() => M(!menu)}

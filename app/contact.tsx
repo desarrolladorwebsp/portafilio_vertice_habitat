@@ -141,6 +141,7 @@ export default function Contact({
                 maxLength={120}
                 readOnly={sending}
                 autoComplete="name"
+                autoCapitalize="words"
                 required
                 placeholder="Tu nombre"
               />
@@ -157,6 +158,9 @@ export default function Contact({
                 maxLength={254}
                 readOnly={sending}
                 autoComplete="email"
+                inputMode="email"
+                autoCapitalize="none"
+                spellCheck={false}
                 type="email"
                 placeholder="nombre@ejemplo.cl"
                 required
